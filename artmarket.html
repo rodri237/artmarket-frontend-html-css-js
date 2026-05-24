@@ -1,0 +1,3740 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ArtMarket</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+/* =============================================
+   ArtMarket - CSS Global
+   Design system & variables
+   ============================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+:root {
+  /* Palette principale - inspirée de l'art africain */
+  --primary: #7C3AED;         /* Violet ArtMarket */
+  --primary-light: #EDE9FE;
+  --primary-dark: #5B21B6;
+  --accent: #F59E0B;          /* Or africain */
+  --accent-light: #FEF3C7;
+
+  /* Neutres */
+  --bg: #F8F7F5;
+  --bg-white: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --surface: #F3F2F0;
+
+  /* Texte */
+  --text: #1A1A1A;
+  --text-muted: #6B7280;
+  --text-light: #9CA3AF;
+
+  /* Bordures */
+  --border: #E5E3DF;
+  --border-hover: #C4B5FD;
+
+  /* Statuts */
+  --success: #10B981;
+  --danger: #EF4444;
+  --warning: #F59E0B;
+  --info: #3B82F6;
+
+  /* Statuts œuvre */
+  --status-available: #10B981;
+  --status-reserved: #F59E0B;
+  --status-sold: #6B7280;
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', serif;
+  --font-body: 'DM Sans', sans-serif;
+
+  /* Espacements */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Ombres */
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
+  --shadow-lg: 0 12px 32px rgba(0,0,0,0.10), 0 4px 8px rgba(0,0,0,0.06);
+
+  /* Navbar */
+  --navbar-height: 64px;
+
+  /* Transitions */
+  --transition: 0.2s ease;
+}
+
+/* =============================================
+   RESET & BASE
+   ============================================= */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  cursor: pointer;
+  font-family: var(--font-body);
+  border: none;
+  background: none;
+}
+
+input, select, textarea {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+}
+
+/* =============================================
+   UTILITAIRES
+   ============================================= */
+
+.hidden { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+
+.text-primary { color: var(--primary); }
+.text-muted { color: var(--text-muted); }
+.text-success { color: var(--success); }
+.text-danger { color: var(--danger); }
+
+.fw-500 { font-weight: 500; }
+.fw-600 { font-weight: 600; }
+
+.display-font { font-family: var(--font-display); }
+
+/* =============================================
+   NAVBAR
+   ============================================= */
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--navbar-height);
+  background: var(--bg-white);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  padding: 0 2rem;
+  z-index: 1000;
+  gap: 2rem;
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.02em;
+}
+
+.brand-icon {
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(135deg, var(--primary), #A855F7);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 1rem;
+}
+
+.navbar-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-left: auto;
+  list-style: none;
+}
+
+.navbar-nav a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  transition: background var(--transition), color var(--transition);
+}
+
+.navbar-nav a:hover,
+.navbar-nav a.active {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+.navbar-nav .nav-icon {
+  font-size: 1rem;
+}
+
+/* Badge panier */
+.cart-badge {
+  position: relative;
+}
+
+.cart-badge .badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background: var(--danger);
+  color: white;
+  font-size: 0.65rem;
+  font-weight: 600;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.navbar-user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.4rem 0.75rem;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background var(--transition);
+}
+
+.navbar-user:hover { background: var(--surface); }
+
+.user-avatar {
+  width: 28px;
+  height: 28px;
+  background: var(--primary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.navbar-user span {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.btn-logout {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.45rem 0.75rem;
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  transition: background var(--transition), color var(--transition);
+}
+
+.btn-logout:hover {
+  background: #FEE2E2;
+  color: var(--danger);
+}
+
+/* =============================================
+   LAYOUT PRINCIPAL
+   ============================================= */
+
+.page-wrapper {
+  padding-top: var(--navbar-height);
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.page-header {
+  padding: 2rem 2rem 1.5rem;
+}
+
+.page-header h1 {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.page-header p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-top: 0.25rem;
+}
+
+/* =============================================
+   BOUTONS
+   ============================================= */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0.6rem 1.25rem;
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: all var(--transition);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: white;
+  border: none;
+}
+.btn-primary:hover {
+  background: var(--primary-dark);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-dark {
+  background: var(--text);
+  color: white;
+  border: none;
+}
+.btn-dark:hover {
+  background: #333;
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--text);
+  border: 1.5px solid var(--border);
+}
+.btn-outline:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--primary-light);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-muted);
+  border: none;
+  padding: 0.5rem;
+  border-radius: var(--radius-md);
+}
+.btn-ghost:hover { background: var(--surface); color: var(--text); }
+
+.btn-danger {
+  background: var(--danger);
+  color: white;
+  border: none;
+}
+.btn-danger:hover { background: #DC2626; }
+
+.btn-sm {
+  padding: 0.4rem 0.85rem;
+  font-size: 0.8rem;
+}
+
+.btn-lg {
+  padding: 0.8rem 1.75rem;
+  font-size: 1rem;
+  border-radius: var(--radius-lg);
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn-icon {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: var(--radius-md);
+}
+
+/* =============================================
+   CARTES ŒUVRES (Product Cards)
+   ============================================= */
+
+.artwork-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.25rem;
+  padding: 0 2rem 2rem;
+}
+
+.artwork-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.artwork-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+
+.artwork-card-image {
+  position: relative;
+  aspect-ratio: 4/3;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.artwork-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.artwork-card:hover .artwork-card-image img {
+  transform: scale(1.04);
+}
+
+.artwork-card-like {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 34px;
+  height: 34px;
+  background: rgba(255,255,255,0.92);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition);
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.artwork-card-like:hover,
+.artwork-card-like.active {
+  background: #FEE2E2;
+  color: var(--danger);
+  transform: scale(1.1);
+}
+
+.artwork-card-status {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--radius-full);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.status-available { background: #D1FAE5; color: #065F46; }
+.status-reserved  { background: #FEF3C7; color: #92400E; }
+.status-sold      { background: #F3F4F6; color: #4B5563; }
+
+.artwork-card-body {
+  padding: 1rem;
+}
+
+.artwork-card-category {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-full);
+  font-size: 0.7rem;
+  font-weight: 500;
+  background: var(--primary-light);
+  color: var(--primary);
+  margin-bottom: 0.5rem;
+}
+
+.artwork-card-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: 0.2rem;
+}
+
+.artwork-card-artist {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.artwork-card-desc {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-bottom: 0.75rem;
+  line-height: 1.5;
+}
+
+.artwork-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.artwork-price {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.artwork-likes {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.artwork-card-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.artwork-card-actions .btn {
+  flex: 1;
+  font-size: 0.8rem;
+  padding: 0.5rem;
+}
+
+/* =============================================
+   FILTRES / BARRE DE RECHERCHE
+   ============================================= */
+
+.filters-bar {
+  display: flex;
+  gap: 0.75rem;
+  padding: 1.25rem 2rem;
+  flex-wrap: wrap;
+  align-items: center;
+  background: var(--bg-white);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: var(--navbar-height);
+  z-index: 100;
+}
+
+.search-input-wrapper {
+  position: relative;
+  flex: 1;
+  min-width: 200px;
+  max-width: 320px;
+}
+
+.search-input-wrapper i {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.55rem 1rem 0.55rem 2.25rem;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--text);
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  background: var(--bg-white);
+}
+
+/* Dropdown custom */
+.custom-select {
+  position: relative;
+  min-width: 160px;
+}
+
+.custom-select select {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  padding: 0.55rem 2.25rem 0.55rem 0.9rem;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-white);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color var(--transition);
+}
+
+.custom-select select:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.custom-select::after {
+  content: '';
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 5px solid var(--text-muted);
+  pointer-events: none;
+}
+
+/* =============================================
+   STATS CARDS (Dashboards)
+   ============================================= */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  padding: 1.5rem 2rem;
+}
+
+.stat-card {
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.stat-card:hover {
+  border-color: var(--primary);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.stat-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.stat-card-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.stat-card-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+
+.icon-purple { background: var(--primary-light); color: var(--primary); }
+.icon-blue   { background: #DBEAFE; color: #1D4ED8; }
+.icon-green  { background: #D1FAE5; color: #065F46; }
+.icon-amber  { background: #FEF3C7; color: #92400E; }
+.icon-red    { background: #FEE2E2; color: #991B1B; }
+
+.stat-card-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  font-family: var(--font-display);
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+/* =============================================
+   PAGE D'ACCUEIL
+   ============================================= */
+
+.landing-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4rem 2rem 2rem;
+  text-align: center;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.landing-title {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  margin-bottom: 1rem;
+}
+
+.landing-story {
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 2.5rem;
+  text-align: center;
+  margin: 2rem 0;
+  max-width: 740px;
+}
+
+.landing-story h2 {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  color: var(--primary);
+  margin-bottom: 1rem;
+}
+
+.landing-story p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.8;
+  margin-bottom: 1rem;
+}
+
+.landing-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  width: 100%;
+  max-width: 740px;
+  margin-bottom: 2.5rem;
+}
+
+.pillar-card {
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem 1rem;
+  text-align: center;
+  transition: all var(--transition);
+}
+
+.pillar-card:hover {
+  border-color: var(--primary);
+  box-shadow: var(--shadow-md);
+}
+
+.pillar-icon {
+  font-size: 1.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.pillar-card h3 {
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 0.4rem;
+}
+
+.pillar-card p {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.landing-cta {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* =============================================
+   FORMULAIRES AUTH
+   ============================================= */
+
+.auth-page {
+  min-height: 100vh;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+}
+
+.auth-back {
+  padding: 1.5rem 2rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  width: fit-content;
+  transition: color var(--transition);
+}
+.auth-back:hover { color: var(--text); }
+
+.auth-container {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 0 1rem 2rem;
+}
+
+.auth-card {
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 2.5rem;
+  width: 100%;
+  max-width: 440px;
+  box-shadow: var(--shadow-md);
+}
+
+.auth-logo {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+.auth-logo .brand-icon {
+  width: 52px;
+  height: 52px;
+  font-size: 1.4rem;
+}
+
+.auth-title {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 0.3rem;
+}
+
+.auth-subtitle {
+  color: var(--text-muted);
+  text-align: center;
+  font-size: 0.875rem;
+  margin-bottom: 2rem;
+}
+
+.form-group {
+  margin-bottom: 1.1rem;
+}
+
+.form-label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin-bottom: 0.4rem;
+  color: var(--text);
+}
+
+.form-input {
+  width: 100%;
+  padding: 0.65rem 0.9rem;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.9rem;
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  background: var(--bg-white);
+}
+
+.form-textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.form-select {
+  appearance: none;
+  cursor: pointer;
+}
+
+/* Sélecteur de rôle */
+.role-selector {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.role-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0.75rem 1rem;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.role-option:hover { border-color: var(--primary); }
+
+.role-option input[type="radio"] {
+  accent-color: var(--primary);
+  width: 16px;
+  height: 16px;
+}
+
+.role-option.selected {
+  border-color: var(--primary);
+  background: var(--primary-light);
+}
+
+.role-option span {
+  font-size: 0.875rem;
+}
+
+/* Demo accounts box */
+.demo-box {
+  margin-top: 1.5rem;
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  font-size: 0.8rem;
+}
+
+.demo-box strong {
+  font-size: 0.82rem;
+  font-weight: 600;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.demo-box p {
+  color: var(--text-muted);
+  line-height: 1.8;
+}
+
+.demo-box span {
+  color: var(--primary);
+  font-weight: 500;
+}
+
+.auth-link {
+  text-align: center;
+  margin-top: 1.25rem;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.auth-link a {
+  color: var(--primary);
+  font-weight: 500;
+}
+.auth-link a:hover { text-decoration: underline; }
+
+/* =============================================
+   DASHBOARD ACHETEUR
+   ============================================= */
+
+.buyer-dashboard .categories-section {
+  padding: 0 2rem 2rem;
+}
+
+.categories-section h2 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 0.75rem;
+}
+
+.category-card {
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.category-card:hover {
+  border-color: var(--primary);
+  background: var(--primary-light);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.category-card-icon {
+  font-size: 1.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.category-card-name {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.category-card-count {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 0.15rem;
+}
+
+/* =============================================
+   DASHBOARD ARTISTE (Vendeur)
+   ============================================= */
+
+.artist-dashboard .cat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  padding: 0 2rem 2rem;
+}
+
+.artist-cat-card {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  aspect-ratio: 16/9;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.artist-cat-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+
+.artist-cat-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.artist-cat-card:hover img { transform: scale(1.05); }
+
+.artist-cat-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 60%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1rem;
+  color: white;
+}
+
+.artist-cat-overlay h3 {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.artist-cat-overlay p {
+  font-size: 0.75rem;
+  opacity: 0.85;
+}
+
+/* Page catégorie artiste */
+.artist-category-page {
+  padding: 1.5rem 2rem;
+}
+
+.artist-cat-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+.artist-cat-header h1 {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+.artist-cat-header p {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  margin-top: 0.2rem;
+}
+
+/* Cartes artiste (gestion) */
+.artist-artwork-card {
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: all var(--transition);
+}
+
+.artist-artwork-card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.artist-artwork-card-image {
+  position: relative;
+  aspect-ratio: 4/3;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.artist-artwork-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.btn-delete-artwork {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 32px;
+  height: 32px;
+  background: var(--danger);
+  color: white;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.btn-delete-artwork:hover { background: #DC2626; transform: scale(1.05); }
+
+.artist-artwork-card-body {
+  padding: 1rem;
+}
+
+.artist-artwork-card-body h3 {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+
+.artist-artwork-card-body p {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.artwork-meta {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-bottom: 0.25rem;
+}
+
+/* =============================================
+   FICHE PRODUIT DÉTAIL
+   ============================================= */
+
+.product-detail {
+  padding: 1.5rem 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.product-detail-back {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+  cursor: pointer;
+  width: fit-content;
+  transition: color var(--transition);
+}
+
+.product-detail-back:hover { color: var(--text); }
+
+.product-detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.product-detail-image {
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  aspect-ratio: 4/3;
+  background: var(--surface);
+}
+
+.product-detail-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product-detail-info {
+  position: sticky;
+  top: calc(var(--navbar-height) + 1.5rem);
+}
+
+.product-detail-category {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  background: var(--primary-light);
+  color: var(--primary);
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.75rem;
+}
+
+.product-detail-title {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+}
+
+.product-detail-artist {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 1.25rem;
+}
+
+.product-detail-price {
+  font-size: 2rem;
+  font-weight: 700;
+  font-family: var(--font-display);
+  color: var(--primary);
+  margin-bottom: 1rem;
+}
+
+.product-detail-dates {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.product-detail-date {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.product-detail-date i {
+  color: var(--primary);
+  font-size: 0.9rem;
+}
+
+.product-detail-date strong {
+  color: var(--text);
+}
+
+.product-detail-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.product-detail-section {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.product-detail-section h3 {
+  font-weight: 600;
+  font-size: 1rem;
+  margin-bottom: 0.6rem;
+}
+
+.product-detail-section p {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+/* Section commentaires */
+.comments-section {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+
+.comments-section h2 {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin-bottom: 1.25rem;
+}
+
+.comment-form textarea {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  background: var(--surface);
+  min-height: 90px;
+  resize: vertical;
+  margin-bottom: 0.75rem;
+  transition: border-color var(--transition);
+}
+
+.comment-form textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  background: var(--bg-white);
+}
+
+.comment-empty {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  padding: 2rem;
+}
+
+/* =============================================
+   FAVORIS
+   ============================================= */
+
+.favorites-page {
+  padding: 1.5rem 2rem;
+}
+
+.empty-state {
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 4rem 2rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.empty-state i {
+  font-size: 3rem;
+  color: var(--border);
+}
+
+.empty-state p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* =============================================
+   PANIER
+   ============================================= */
+
+.cart-page {
+  padding: 1.5rem 2rem;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.cart-item {
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+.cart-item-image {
+  width: 100px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  flex-shrink: 0;
+  background: var(--surface);
+}
+
+.cart-item-info {
+  flex: 1;
+}
+
+.cart-item-info h3 {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+}
+
+.cart-item-info .artist {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 0.2rem;
+}
+
+.cart-item-info .category {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 0.4rem;
+}
+
+.cart-item-info .desc {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.cart-item-qty {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 0.4rem;
+}
+
+.cart-item-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+
+.cart-item-price {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.btn-remove-cart {
+  background: none;
+  border: none;
+  color: var(--danger);
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 0.25rem;
+  transition: transform var(--transition);
+}
+.btn-remove-cart:hover { transform: scale(1.15); }
+
+.cart-summary {
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.cart-summary h3 {
+  font-weight: 600;
+  font-size: 1rem;
+  margin-bottom: 1rem;
+}
+
+.cart-summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9rem;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.cart-summary-row:last-of-type { border-bottom: none; }
+
+.cart-summary-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 2px solid var(--border);
+}
+
+.cart-summary-total .total-price {
+  font-size: 1.25rem;
+  color: var(--primary);
+}
+
+/* =============================================
+   PAGE PAIEMENT
+   ============================================= */
+
+.checkout-page {
+  padding: 1.5rem 2rem;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.checkout-section {
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.checkout-section h3 {
+  font-weight: 600;
+  font-size: 1rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+/* Méthodes de paiement */
+.payment-methods {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.payment-method-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0.85rem 1rem;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.payment-method-option:hover { border-color: var(--primary); }
+
+.payment-method-option.selected {
+  border-color: var(--primary);
+  background: var(--primary-light);
+}
+
+.payment-method-option input[type="radio"] {
+  accent-color: var(--primary);
+}
+
+.payment-method-option .method-icon {
+  font-size: 1.2rem;
+}
+
+.payment-method-option .method-name {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* =============================================
+   CONFIRMATION COMMANDE
+   ============================================= */
+
+.order-success {
+  padding: 3rem 2rem;
+  max-width: 680px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.order-success-icon {
+  width: 64px;
+  height: 64px;
+  background: #D1FAE5;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.5rem;
+  font-size: 1.75rem;
+  color: var(--success);
+}
+
+.order-success h1 {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
+.order-success > p {
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+}
+
+.invoice-card {
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  text-align: left;
+  margin-bottom: 1.5rem;
+}
+
+.invoice-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.invoice-header h3 { font-weight: 600; font-size: 1.1rem; }
+.invoice-header p { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.2rem; }
+
+.invoice-section { margin-bottom: 1.25rem; }
+.invoice-section h4 { font-size: 0.875rem; font-weight: 600; margin-bottom: 0.5rem; }
+.invoice-section p { font-size: 0.875rem; color: var(--text-muted); line-height: 1.6; }
+
+.invoice-totals { border-top: 1px solid var(--border); padding-top: 1rem; }
+
+.invoice-total-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.875rem;
+  padding: 0.3rem 0;
+  color: var(--text-muted);
+}
+
+.invoice-total-final {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1rem;
+  font-weight: 700;
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 2px solid var(--border);
+}
+
+.invoice-total-final .price { color: var(--primary); font-size: 1.15rem; }
+
+/* =============================================
+   TABLEAU DE BORD ADMIN
+   ============================================= */
+
+.admin-dashboard {
+  padding: 1.5rem 2rem;
+}
+
+.admin-quick-actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.admin-action-card {
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.admin-action-card:hover {
+  border-color: var(--primary);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.admin-action-card i {
+  font-size: 1.5rem;
+  color: var(--primary);
+  margin-bottom: 0.75rem;
+}
+
+.admin-action-card h3 {
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 0.3rem;
+}
+
+.admin-action-card p {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.admin-stats-section {
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.admin-stats-section h2 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.admin-stats-section .subtitle {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 1.25rem;
+}
+
+.admin-stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+
+.admin-stat-row:last-child { border-bottom: none; }
+
+.admin-stat-row .value {
+  font-weight: 600;
+  font-family: var(--font-display);
+  font-size: 1rem;
+}
+
+/* Ventes par catégorie */
+.category-stats {
+  margin-top: 1rem;
+}
+
+.category-stat-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.875rem;
+}
+
+.category-stat-row:last-child { border-bottom: none; }
+
+.category-stat-name { color: var(--text); }
+.category-stat-value { font-weight: 500; color: var(--text-muted); }
+
+/* =============================================
+   MODAL
+   ============================================= */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 2000;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 2rem 1rem;
+  overflow-y: auto;
+  backdrop-filter: blur(2px);
+}
+
+.modal {
+  background: var(--bg-white);
+  border-radius: var(--radius-xl);
+  padding: 2rem;
+  width: 100%;
+  max-width: 500px;
+  position: relative;
+  box-shadow: var(--shadow-lg);
+  animation: modalIn 0.2s ease;
+}
+
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(-12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: none;
+  border: none;
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  transition: background var(--transition);
+}
+
+.modal-close:hover { background: var(--surface); }
+
+.modal-title {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+
+.modal-subtitle {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+}
+
+/* =============================================
+   TOAST NOTIFICATIONS
+   ============================================= */
+
+.toast-container {
+  position: fixed;
+  top: calc(var(--navbar-height) + 1rem);
+  right: 1rem;
+  z-index: 3000;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  pointer-events: none;
+}
+
+.toast {
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  box-shadow: var(--shadow-lg);
+  pointer-events: auto;
+  animation: toastIn 0.25s ease;
+  min-width: 240px;
+  max-width: 340px;
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.toast.success { border-left: 3px solid var(--success); }
+.toast.error   { border-left: 3px solid var(--danger); }
+.toast.info    { border-left: 3px solid var(--info); }
+
+.toast i { font-size: 1rem; }
+.toast.success i { color: var(--success); }
+.toast.error i   { color: var(--danger); }
+.toast.info i    { color: var(--info); }
+
+/* =============================================
+   RESPONSIVE
+   ============================================= */
+
+@media (max-width: 768px) {
+  .navbar { padding: 0 1rem; gap: 1rem; }
+  .navbar-brand span { display: none; }
+
+  .page-header, .filters-bar, .artwork-grid,
+  .cart-page, .checkout-page, .product-detail,
+  .favorites-page, .admin-dashboard { padding-left: 1rem; padding-right: 1rem; }
+
+  .artwork-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+
+  .product-detail-grid { grid-template-columns: 1fr; }
+  .product-detail-info { position: static; }
+
+  .landing-pillars { grid-template-columns: 1fr; }
+
+  .form-row { grid-template-columns: 1fr; }
+
+  .admin-quick-actions { grid-template-columns: 1fr; }
+
+  .artist-dashboard .cat-grid { grid-template-columns: 1fr; }
+
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+<nav class="navbar" id="navbar"></nav>
+<div class="toast-container" id="toast-container"></div>
+<main id="main-content"></main>
+<script>
+/**
+ * ArtMarket - JavaScript Principal
+ * Gestion de l'état, du routage et de la logique métier
+ * 
+ * Architecture simple SPA (Single Page Application) sans framework
+ * pour rester accessible à un étudiant de 2ème année
+ */
+
+// =============================================
+// DONNÉES DE DÉMONSTRATION
+// =============================================
+
+// Catégories avec images de fond pour le dashboard artiste
+const CATEGORIES = [
+  { id: 'peinture',        name: 'Peinture',        emoji: '🎨', img: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80' },
+  { id: 'sculpture',       name: 'Sculpture',       emoji: '🗿', img: 'https://images.unsplash.com/photo-1578301978018-3005759f48f7?w=800&q=80' },
+  { id: 'art-plastique',   name: 'Art Plastique',   emoji: '🖼️', img: 'https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=800&q=80' },
+  { id: 'art-contemporain',name: 'Art Contemporain',emoji: '✨', img: 'https://images.unsplash.com/photo-1547891654-e66ed7ebb968?w=800&q=80' },
+  { id: 'poesie',          name: 'Poésie',          emoji: '📜', img: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?w=800&q=80' },
+];
+
+// Artistes de démonstration
+const ARTISTS = [
+  { id: 1, name: 'Marie Dubois',   email: 'artist1@example.com', password: 'artist123', role: 'artist' },
+  { id: 2, name: 'Pierre Martin',  email: 'artist2@example.com', password: 'artist123', role: 'artist' },
+];
+
+// Œuvres de démonstration
+const ARTWORKS_DEMO = [
+  {
+    id: 1,
+    title: 'Symphonie en Bleu',
+    category: 'peinture',
+    artist: 'Marie Dubois',
+    artistId: 1,
+    description: 'Une œuvre abstraite qui capture l\'essence du mouvement et de l\'émotion à travers des nuances de bleu.',
+    originalIdea: 'Inspirée par les nuits de Lagos, cette peinture cherche à retranscrire le rythme de la ville et la mélancolie douce du crépuscule africain.',
+    price: 1200,
+    image: 'https://images.unsplash.com/photo-1549490349-8643362247b5?w=800&q=80',
+    likes: 45,
+    status: 'available',
+    createdAt: '10/05/2023',
+    exposedAt: '15/01/2024',
+    type: 'physical',
+  },
+  {
+    id: 2,
+    title: 'Harmonie Chromatique',
+    category: 'peinture',
+    artist: 'Pierre Martin',
+    artistId: 2,
+    description: 'Peinture à l\'huile explorant les relations entre les couleurs.',
+    originalIdea: 'Un hommage au paysage du Sahel à la saison des pluies, quand la terre rouge retrouve son manteau vert.',
+    price: 1800,
+    image: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80',
+    likes: 71,
+    status: 'available',
+    createdAt: '03/08/2023',
+    exposedAt: '20/02/2024',
+    type: 'physical',
+  },
+  {
+    id: 3,
+    title: 'Fragments de Réalité',
+    category: 'art-plastique',
+    artist: 'Marie Dubois',
+    artistId: 1,
+    description: 'Art plastique mêlant différents matériaux pour créer une œuvre unique.',
+    originalIdea: 'Une réflexion sur les identités multiples de la femme africaine moderne, entre tradition et modernité.',
+    price: 2200,
+    image: 'https://images.unsplash.com/photo-1573521193826-58c7dc2e13e3?w=800&q=80',
+    likes: 54,
+    status: 'available',
+    createdAt: '15/11/2023',
+    exposedAt: '01/03/2024',
+    type: 'physical',
+  },
+  {
+    id: 4,
+    title: 'Installation Lumineuse',
+    category: 'art-contemporain',
+    artist: 'Pierre Martin',
+    artistId: 2,
+    description: 'Une installation contemporaine jouant avec la lumière et les ombres.',
+    originalIdea: 'Explorer comment la lumière artificielle transforme notre perception de l\'espace dans les mégalopoles africaines.',
+    price: 5000,
+    image: 'https://images.unsplash.com/photo-1594608661623-aa0bd3a69d98?w=800&q=80',
+    likes: 89,
+    status: 'available',
+    createdAt: '20/01/2024',
+    exposedAt: '10/04/2024',
+    type: 'physical',
+  },
+  {
+    id: 5,
+    title: 'Vers l\'Infini',
+    category: 'poesie',
+    artist: 'Marie Dubois',
+    artistId: 1,
+    description: 'Recueil de poèmes explorant les thèmes de l\'amour et de la nature.',
+    originalIdea: 'Un voyage poétique inspiré des griots d\'Afrique de l\'Ouest, gardiens de la mémoire collective.',
+    price: 25,
+    image: 'https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=800&q=80',
+    likes: 32,
+    status: 'available',
+    createdAt: '05/03/2024',
+    exposedAt: '15/04/2024',
+    type: 'digital',
+  },
+  {
+    id: 6,
+    title: 'L\'Éternité Figée',
+    category: 'sculpture',
+    artist: 'Pierre Martin',
+    artistId: 2,
+    description: 'Sculpture contemporaine en bronze représentant la fluidité du temps.',
+    originalIdea: 'Réinterprétation des masques ancestraux Yoruba dans un langage sculptural contemporain.',
+    price: 3500,
+    image: 'https://images.unsplash.com/photo-1559128010-7c1ad6e1b6a5?w=800&q=80',
+    likes: 67,
+    status: 'available',
+    createdAt: '10/02/2023',
+    exposedAt: '30/06/2024',
+    type: 'physical',
+  },
+];
+
+// Utilisateurs de démonstration
+const USERS_DEMO = [
+  { id: 1, name: 'Marie Dubois',    email: 'artist1@example.com', password: 'artist123', role: 'artist'  },
+  { id: 2, name: 'Sophie Laurent',  email: 'buyer1@example.com',  password: 'buyer123',  role: 'buyer'   },
+  { id: 3, name: 'Admin ArtMarket', email: 'admin@artmarket.com', password: 'admin123',  role: 'admin'   },
+  { id: 4, name: 'Pierre Martin',   email: 'artist2@example.com', password: 'artist123', role: 'artist'  },
+];
+
+// =============================================
+// ÉTAT DE L'APPLICATION
+// =============================================
+
+// On garde l'état en mémoire (pas de localStorage comme dans les spécifications)
+let AppState = {
+  currentUser: null,
+  currentPage: 'home',
+  currentParams: {},
+
+  // Données
+  artworks: [...ARTWORKS_DEMO],
+  users: [...USERS_DEMO],
+  cart: [],
+  favorites: [],
+  orders: [],
+
+  // Filtres du catalogue
+  filters: {
+    search: '',
+    category: 'all',
+    price: 'all',
+    sort: 'recent',
+  },
+};
+
+// =============================================
+// ROUTEUR SIMPLE
+// =============================================
+
+/**
+ * Navigate to a page
+ * @param {string} page - Page name
+ * @param {object} params - Optional parameters
+ */
+function navigateTo(page, params = {}) {
+  AppState.currentPage = page;
+  AppState.currentParams = params;
+  renderApp();
+  // Scroll vers le haut
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// =============================================
+// AUTHENTIFICATION
+// =============================================
+
+function login(email, password) {
+  const user = AppState.users.find(u => u.email === email && u.password === password);
+  if (!user) return false;
+  AppState.currentUser = user;
+  return true;
+}
+
+function logout() {
+  AppState.currentUser = null;
+  AppState.cart = [];
+  AppState.favorites = [];
+  navigateTo('home');
+}
+
+function register(name, email, password, role) {
+  // Vérifier si l'email existe déjà
+  if (AppState.users.find(u => u.email === email)) return false;
+
+  const newUser = {
+    id: AppState.users.length + 1,
+    name,
+    email,
+    password,
+    role,
+  };
+  AppState.users.push(newUser);
+  AppState.currentUser = newUser;
+  return true;
+}
+
+// =============================================
+// LOGIQUE PANIER
+// =============================================
+
+function addToCart(artworkId) {
+  const artwork = AppState.artworks.find(a => a.id === artworkId);
+  if (!artwork || artwork.status === 'sold') return false;
+
+  // Vérifier si déjà dans le panier
+  if (AppState.cart.find(item => item.artworkId === artworkId)) {
+    showToast('Cette œuvre est déjà dans votre panier', 'info');
+    return false;
+  }
+
+  // Réserver temporairement l'œuvre (logique uniqueness)
+  artwork.status = 'reserved';
+
+  AppState.cart.push({
+    artworkId,
+    addedAt: new Date(),
+    // Réservation temporaire de 15 minutes
+    reservedUntil: new Date(Date.now() + 15 * 60 * 1000),
+  });
+
+  showToast('Œuvre ajoutée au panier !', 'success');
+  renderNavbar();
+  return true;
+}
+
+function removeFromCart(artworkId) {
+  const idx = AppState.cart.findIndex(item => item.artworkId === artworkId);
+  if (idx === -1) return;
+
+  // Libérer la réservation
+  const artwork = AppState.artworks.find(a => a.id === artworkId);
+  if (artwork && artwork.status === 'reserved') {
+    artwork.status = 'available';
+  }
+
+  AppState.cart.splice(idx, 1);
+  renderNavbar();
+}
+
+function getCartTotal() {
+  return AppState.cart.reduce((total, item) => {
+    const artwork = AppState.artworks.find(a => a.id === item.artworkId);
+    return total + (artwork ? artwork.price : 0);
+  }, 0);
+}
+
+// =============================================
+// LOGIQUE FAVORIS
+// =============================================
+
+function toggleFavorite(artworkId) {
+  const idx = AppState.favorites.indexOf(artworkId);
+  if (idx === -1) {
+    AppState.favorites.push(artworkId);
+    showToast('Ajouté aux favoris ❤️', 'success');
+  } else {
+    AppState.favorites.splice(idx, 1);
+    showToast('Retiré des favoris', 'info');
+  }
+}
+
+function isFavorite(artworkId) {
+  return AppState.favorites.includes(artworkId);
+}
+
+// =============================================
+// LOGIQUE COMMANDE
+// =============================================
+
+function placeOrder() {
+  if (AppState.cart.length === 0) return null;
+
+  const orderId = 'INV-' + Date.now();
+  const order = {
+    id: orderId,
+    userId: AppState.currentUser.id,
+    items: AppState.cart.map(item => ({ ...item })),
+    total: getCartTotal(),
+    date: new Date().toLocaleDateString('fr-FR'),
+    status: 'confirmed',
+  };
+
+  // Marquer les œuvres comme vendues
+  AppState.cart.forEach(item => {
+    const artwork = AppState.artworks.find(a => a.id === item.artworkId);
+    if (artwork) artwork.status = 'sold';
+  });
+
+  AppState.orders.push(order);
+  AppState.cart = [];
+  renderNavbar();
+
+  return order;
+}
+
+// =============================================
+// FILTRES CATALOGUE
+// =============================================
+
+function getFilteredArtworks() {
+  let result = AppState.artworks.filter(a => a.status !== 'sold');
+
+  const { search, category, price, sort } = AppState.filters;
+
+  if (search) {
+    const q = search.toLowerCase();
+    result = result.filter(a =>
+      a.title.toLowerCase().includes(q) ||
+      a.artist.toLowerCase().includes(q) ||
+      a.description.toLowerCase().includes(q)
+    );
+  }
+
+  if (category !== 'all') {
+    result = result.filter(a => a.category === category);
+  }
+
+  if (price === 'low')    result = result.filter(a => a.price < 1000);
+  if (price === 'mid')    result = result.filter(a => a.price >= 1000 && a.price <= 3000);
+  if (price === 'high')   result = result.filter(a => a.price > 3000);
+
+  if (sort === 'recent')       result.sort((a, b) => b.id - a.id);
+  if (sort === 'popular')      result.sort((a, b) => b.likes - a.likes);
+  if (sort === 'price_asc')    result.sort((a, b) => a.price - b.price);
+  if (sort === 'price_desc')   result.sort((a, b) => b.price - a.price);
+
+  return result;
+}
+
+// =============================================
+// GESTION DES ŒUVRES (ARTISTE)
+// =============================================
+
+function addArtwork(data) {
+  const newArtwork = {
+    id: AppState.artworks.length + 1,
+    ...data,
+    artistId: AppState.currentUser.id,
+    artist: AppState.currentUser.name,
+    likes: 0,
+    status: 'available',
+  };
+  AppState.artworks.push(newArtwork);
+  return newArtwork;
+}
+
+function deleteArtwork(artworkId) {
+  const idx = AppState.artworks.findIndex(a => a.id === artworkId);
+  if (idx !== -1) AppState.artworks.splice(idx, 1);
+}
+
+function getArtistArtworks(artistId, category = null) {
+  let result = AppState.artworks.filter(a => a.artistId === artistId);
+  if (category) result = result.filter(a => a.category === category);
+  return result;
+}
+
+// =============================================
+// TOAST NOTIFICATIONS
+// =============================================
+
+function showToast(message, type = 'info') {
+  const container = document.getElementById('toast-container');
+  if (!container) return;
+
+  const iconMap = { success: 'ti-circle-check', error: 'ti-circle-x', info: 'ti-info-circle' };
+
+  const toast = document.createElement('div');
+  toast.className = `toast ${type}`;
+  toast.innerHTML = `<i class="ti ${iconMap[type] || iconMap.info}"></i><span>${message}</span>`;
+
+  container.appendChild(toast);
+
+  setTimeout(() => {
+    toast.style.opacity = '0';
+    toast.style.transform = 'translateX(20px)';
+    toast.style.transition = '0.3s ease';
+    setTimeout(() => toast.remove(), 300);
+  }, 3000);
+}
+
+// =============================================
+// RENDU DE LA NAVBAR
+// =============================================
+
+function renderNavbar() {
+  const navbar = document.getElementById('navbar');
+  if (!navbar) return;
+
+  const user = AppState.currentUser;
+  const cartCount = AppState.cart.length;
+
+  if (!user) {
+    // Navbar visiteur
+    navbar.innerHTML = `
+      <a class="navbar-brand" onclick="navigateTo('home')">
+        <div class="brand-icon">🎨</div>
+        <span>ArtMarket</span>
+      </a>
+      <ul class="navbar-nav">
+        <li><a onclick="navigateTo('explore')" class="${AppState.currentPage === 'explore' ? 'active' : ''}">
+          <i class="ti ti-compass nav-icon"></i> Explorer
+        </a></li>
+        <li><a onclick="navigateTo('login')" class="btn btn-outline btn-sm">Se connecter</a></li>
+        <li><a onclick="navigateTo('register')" class="btn btn-primary btn-sm">S'inscrire</a></li>
+      </ul>
+    `;
+  } else if (user.role === 'buyer') {
+    // Navbar acheteur
+    navbar.innerHTML = `
+      <a class="navbar-brand" onclick="navigateTo('buyer-dashboard')">
+        <div class="brand-icon">🎨</div>
+        <span>ArtMarket</span>
+      </a>
+      <ul class="navbar-nav">
+        <li><a onclick="navigateTo('explore')" class="${AppState.currentPage === 'explore' ? 'active' : ''}">
+          <i class="ti ti-compass nav-icon"></i> Explorer
+        </a></li>
+        <li><a onclick="navigateTo('favorites')" class="${AppState.currentPage === 'favorites' ? 'active' : ''}">
+          <i class="ti ti-heart nav-icon"></i> Favoris
+        </a></li>
+        <li>
+          <a onclick="navigateTo('cart')" class="cart-badge ${AppState.currentPage === 'cart' ? 'active' : ''}">
+            <i class="ti ti-shopping-cart nav-icon"></i> Panier
+            ${cartCount > 0 ? `<span class="badge">${cartCount}</span>` : ''}
+          </a>
+        </li>
+        <li>
+          <div class="navbar-user" onclick="navigateTo('buyer-dashboard')">
+            <div class="user-avatar">${user.name.charAt(0)}</div>
+            <span>${user.name.split(' ')[0]}</span>
+          </div>
+        </li>
+        <li><button class="btn-logout" onclick="logout()"><i class="ti ti-logout"></i> Déconnexion</button></li>
+      </ul>
+    `;
+  } else if (user.role === 'artist') {
+    // Navbar artiste
+    navbar.innerHTML = `
+      <a class="navbar-brand" onclick="navigateTo('artist-dashboard')">
+        <div class="brand-icon">🎨</div>
+        <span>ArtMarket</span>
+      </a>
+      <ul class="navbar-nav">
+        <li><a onclick="navigateTo('explore')" class="${AppState.currentPage === 'explore' ? 'active' : ''}">
+          <i class="ti ti-compass nav-icon"></i> Explorer
+        </a></li>
+        <li>
+          <div class="navbar-user" onclick="navigateTo('artist-dashboard')">
+            <div class="user-avatar">${user.name.charAt(0)}</div>
+            <span>${user.name.split(' ')[0]}</span>
+          </div>
+        </li>
+        <li><button class="btn-logout" onclick="logout()"><i class="ti ti-logout"></i> Déconnexion</button></li>
+      </ul>
+    `;
+  } else if (user.role === 'admin') {
+    // Navbar admin
+    navbar.innerHTML = `
+      <a class="navbar-brand" onclick="navigateTo('admin-dashboard')">
+        <div class="brand-icon">🎨</div>
+        <span>ArtMarket</span>
+      </a>
+      <ul class="navbar-nav">
+        <li><a onclick="navigateTo('admin-dashboard')" class="${AppState.currentPage === 'admin-dashboard' ? 'active' : ''}">
+          <i class="ti ti-layout-dashboard nav-icon"></i> Admin
+        </a></li>
+        <li>
+          <div class="navbar-user">
+            <div class="user-avatar" style="background:#EF4444">${user.name.charAt(0)}</div>
+            <span>${user.name.split(' ')[0]}</span>
+          </div>
+        </li>
+        <li><button class="btn-logout" onclick="logout()"><i class="ti ti-logout"></i> Déconnexion</button></li>
+      </ul>
+    `;
+  }
+}
+
+// =============================================
+// COMPOSANT CARTE ŒUVRE
+// =============================================
+
+function renderArtworkCard(artwork, showActions = true) {
+  const inCart = AppState.cart.some(item => item.artworkId === artwork.id);
+  const liked = isFavorite(artwork.id);
+  const isSold = artwork.status === 'sold';
+  const isReserved = artwork.status === 'reserved';
+
+  return `
+    <div class="artwork-card">
+      <div class="artwork-card-image">
+        <img src="${artwork.image}" alt="${artwork.title}" loading="lazy"
+             onerror="this.src='https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=60'">
+        ${isSold ? '<span class="artwork-card-status status-sold">Vendu</span>' : ''}
+        ${isReserved ? '<span class="artwork-card-status status-reserved">Réservé</span>' : ''}
+        <button class="artwork-card-like ${liked ? 'active' : ''}"
+                onclick="handleLike(${artwork.id}, event)">
+          <i class="ti ${liked ? 'ti-heart-filled' : 'ti-heart'}"></i>
+        </button>
+      </div>
+      <div class="artwork-card-body">
+        <span class="artwork-card-category">${getCategoryName(artwork.category)}</span>
+        <h3 class="artwork-card-title">${artwork.title}</h3>
+        <p class="artwork-card-artist">Par ${artwork.artist}</p>
+        <p class="artwork-card-desc">${artwork.description}</p>
+        <div class="artwork-card-footer">
+          <span class="artwork-price">${artwork.price.toLocaleString('fr-FR')}€</span>
+          <span class="artwork-likes"><i class="ti ti-heart"></i> ${artwork.likes}</span>
+        </div>
+        ${showActions ? `
+        <div class="artwork-card-actions">
+          <button class="btn btn-outline" onclick="navigateTo('product-detail', {id: ${artwork.id}})">
+            Détails
+          </button>
+          ${!isSold && !isReserved ? `
+          <button class="btn btn-dark ${inCart ? 'disabled' : ''}" 
+                  onclick="handleAddToCart(${artwork.id})"
+                  ${inCart ? 'disabled' : ''}>
+            <i class="ti ti-shopping-cart"></i>
+            ${inCart ? 'Dans le panier' : 'Ajouter'}
+          </button>
+          ` : `<button class="btn btn-outline" disabled style="opacity:0.5;flex:1">
+            ${isSold ? 'Vendu' : 'Réservé'}
+          </button>`}
+        </div>` : ''}
+      </div>
+    </div>
+  `;
+}
+
+function getCategoryName(catId) {
+  const cat = CATEGORIES.find(c => c.id === catId);
+  return cat ? cat.name : catId;
+}
+
+function handleLike(artworkId, event) {
+  event.stopPropagation();
+  if (!AppState.currentUser) {
+    showToast('Connectez-vous pour ajouter aux favoris', 'info');
+    return;
+  }
+  toggleFavorite(artworkId);
+  // Re-render la page courante pour mettre à jour l'UI
+  renderCurrentPage();
+}
+
+function handleAddToCart(artworkId) {
+  if (!AppState.currentUser) {
+    showToast('Connectez-vous pour acheter', 'info');
+    navigateTo('login');
+    return;
+  }
+  addToCart(artworkId);
+  renderCurrentPage();
+}
+
+// =============================================
+// RENDU DES PAGES
+// =============================================
+
+function renderApp() {
+  renderNavbar();
+  renderCurrentPage();
+}
+
+function renderCurrentPage() {
+  const main = document.getElementById('main-content');
+  if (!main) return;
+
+  const page = AppState.currentPage;
+
+  // Rediriger si non connecté sur pages protégées
+  const protectedPages = ['buyer-dashboard', 'favorites', 'cart', 'checkout', 'artist-dashboard', 'artist-category'];
+  if (protectedPages.includes(page) && !AppState.currentUser) {
+    navigateTo('login');
+    return;
+  }
+
+  // Rediriger selon le rôle
+  if (page === 'home' && AppState.currentUser) {
+    if (AppState.currentUser.role === 'buyer')  { navigateTo('buyer-dashboard'); return; }
+    if (AppState.currentUser.role === 'artist') { navigateTo('artist-dashboard'); return; }
+    if (AppState.currentUser.role === 'admin')  { navigateTo('admin-dashboard'); return; }
+  }
+
+  switch (page) {
+    case 'home':               main.innerHTML = renderHomePage(); break;
+    case 'login':              main.innerHTML = renderLoginPage(); break;
+    case 'register':           main.innerHTML = renderRegisterPage(); break;
+    case 'explore':            main.innerHTML = renderExplorePage(); break;
+    case 'product-detail':     main.innerHTML = renderProductDetailPage(); break;
+    case 'buyer-dashboard':    main.innerHTML = renderBuyerDashboard(); break;
+    case 'favorites':          main.innerHTML = renderFavoritesPage(); break;
+    case 'cart':               main.innerHTML = renderCartPage(); break;
+    case 'checkout':           main.innerHTML = renderCheckoutPage(); break;
+    case 'order-success':      main.innerHTML = renderOrderSuccessPage(); break;
+    case 'artist-dashboard':   main.innerHTML = renderArtistDashboard(); break;
+    case 'artist-category':    main.innerHTML = renderArtistCategoryPage(); break;
+    case 'admin-dashboard':    main.innerHTML = renderAdminDashboard(); break;
+    default:                   main.innerHTML = renderHomePage();
+  }
+
+  // Attacher les événements après le rendu
+  attachPageEvents();
+}
+
+// =============================================
+// PAGE D'ACCUEIL
+// =============================================
+
+function renderHomePage() {
+  return `
+    <div class="page-wrapper">
+      <div class="landing-page">
+        <h1 class="landing-title">Bienvenue sur ArtMarket</h1>
+
+        <div class="landing-story">
+          <h2>Notre Histoire</h2>
+          <p>
+            ArtMarket est une plateforme innovante qui connecte les artistes talentueux avec les amateurs 
+            d'art du monde entier. Née de la passion pour l'art africain contemporain, notre marketplace 
+            offre un espace unique où les créateurs peuvent exposer leurs œuvres et les collectionneurs 
+            peuvent découvrir des pièces exceptionnelles.
+          </p>
+          <p>
+            Que vous soyez peintre, sculpteur, photographe ou artiste contemporain, ArtMarket vous offre 
+            une vitrine professionnelle pour partager votre talent. Pour les acheteurs, c'est l'opportunité 
+            de posséder des œuvres uniques tout en soutenant directement les artistes.
+          </p>
+        </div>
+
+        <div class="landing-pillars">
+          <div class="pillar-card">
+            <div class="pillar-icon">🎨</div>
+            <h3>Pour les Artistes</h3>
+            <p>Exposez vos œuvres au monde entier et gérez facilement vos ventes</p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-icon">🛍️</div>
+            <h3>Pour les Acheteurs</h3>
+            <p>Découvrez et achetez des œuvres uniques directement auprès des artistes</p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-icon">🤝</div>
+            <h3>Communauté</h3>
+            <p>Rejoignez une communauté passionnée d'art et de créativité</p>
+          </div>
+        </div>
+
+        <div class="landing-cta">
+          <button class="btn btn-primary btn-lg" onclick="navigateTo('register')">S'inscrire</button>
+          <button class="btn btn-outline btn-lg" onclick="navigateTo('login')">Se connecter</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// =============================================
+// PAGE CONNEXION
+// =============================================
+
+function renderLoginPage() {
+  return `
+    <div class="auth-page">
+      <div class="auth-back" onclick="navigateTo('home')">
+        <i class="ti ti-arrow-left"></i> Retour
+      </div>
+      <div class="auth-container">
+        <div class="auth-card">
+          <div class="auth-logo">
+            <div class="brand-icon" style="width:52px;height:52px;font-size:1.4rem">🎨</div>
+          </div>
+          <h1 class="auth-title">Connexion</h1>
+          <p class="auth-subtitle">Connectez-vous à votre compte ArtMarket</p>
+
+          <div id="login-error" class="hidden" 
+               style="background:#FEE2E2;color:#991B1B;padding:0.75rem 1rem;border-radius:8px;font-size:0.85rem;margin-bottom:1rem;">
+            Email ou mot de passe incorrect
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-input" id="login-email" placeholder="votre@email.com">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Mot de passe</label>
+            <input type="password" class="form-input" id="login-password" placeholder="••••••••">
+          </div>
+
+          <button class="btn btn-primary btn-block btn-lg" onclick="handleLogin()" style="margin-top:0.5rem">
+            Se connecter
+          </button>
+
+          <div class="demo-box">
+            <strong>Comptes de démonstration :</strong>
+            <p>
+              <span>Artiste:</span> artist1@example.com / artist123<br>
+              <span>Acheteur:</span> buyer1@example.com / buyer123<br>
+              <span>Admin:</span> admin@artmarket.com / admin123
+            </p>
+          </div>
+
+          <p class="auth-link">
+            Pas encore de compte ? <a onclick="navigateTo('register')">S'inscrire</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function handleLogin() {
+  const email = document.getElementById('login-email').value.trim();
+  const password = document.getElementById('login-password').value;
+  const errorEl = document.getElementById('login-error');
+
+  if (!email || !password) {
+    errorEl.textContent = 'Veuillez remplir tous les champs';
+    errorEl.classList.remove('hidden');
+    return;
+  }
+
+  if (login(email, password)) {
+    showToast(`Bienvenue, ${AppState.currentUser.name} !`, 'success');
+    // Rediriger selon le rôle
+    const roleMap = { buyer: 'buyer-dashboard', artist: 'artist-dashboard', admin: 'admin-dashboard' };
+    navigateTo(roleMap[AppState.currentUser.role] || 'home');
+  } else {
+    errorEl.textContent = 'Email ou mot de passe incorrect';
+    errorEl.classList.remove('hidden');
+  }
+}
+
+// =============================================
+// PAGE INSCRIPTION
+// =============================================
+
+function renderRegisterPage() {
+  return `
+    <div class="auth-page">
+      <div class="auth-back" onclick="navigateTo('home')">
+        <i class="ti ti-arrow-left"></i> Retour
+      </div>
+      <div class="auth-container">
+        <div class="auth-card">
+          <div class="auth-logo">
+            <div class="brand-icon" style="width:52px;height:52px;font-size:1.4rem">🎨</div>
+          </div>
+          <h1 class="auth-title">Inscription</h1>
+          <p class="auth-subtitle">Créez votre compte ArtMarket</p>
+
+          <div id="register-error" class="hidden"
+               style="background:#FEE2E2;color:#991B1B;padding:0.75rem 1rem;border-radius:8px;font-size:0.85rem;margin-bottom:1rem;">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Nom complet</label>
+            <input type="text" class="form-input" id="reg-name" placeholder="Votre nom">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-input" id="reg-email" placeholder="votre@email.com">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Mot de passe</label>
+            <input type="password" class="form-input" id="reg-password" placeholder="••••••••">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Type de compte</label>
+            <div class="role-selector">
+              <label class="role-option selected" id="role-buyer">
+                <input type="radio" name="role" value="buyer" checked>
+                <span>Acheteur — Je veux découvrir et acheter des œuvres d'art</span>
+              </label>
+              <label class="role-option" id="role-artist">
+                <input type="radio" name="role" value="artist">
+                <span>Artiste — Je veux vendre mes œuvres</span>
+              </label>
+            </div>
+          </div>
+
+          <button class="btn btn-primary btn-block btn-lg" onclick="handleRegister()" style="margin-top:0.5rem">
+            S'inscrire
+          </button>
+
+          <p class="auth-link">
+            Déjà un compte ? <a onclick="navigateTo('login')">Se connecter</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function handleRegister() {
+  const name     = document.getElementById('reg-name').value.trim();
+  const email    = document.getElementById('reg-email').value.trim();
+  const password = document.getElementById('reg-password').value;
+  const role     = document.querySelector('input[name="role"]:checked')?.value || 'buyer';
+  const errorEl  = document.getElementById('register-error');
+
+  if (!name || !email || !password) {
+    errorEl.textContent = 'Veuillez remplir tous les champs';
+    errorEl.classList.remove('hidden');
+    return;
+  }
+
+  if (password.length < 6) {
+    errorEl.textContent = 'Le mot de passe doit faire au moins 6 caractères';
+    errorEl.classList.remove('hidden');
+    return;
+  }
+
+  if (register(name, email, password, role)) {
+    showToast(`Bienvenue sur ArtMarket, ${name} !`, 'success');
+    const roleMap = { buyer: 'buyer-dashboard', artist: 'artist-dashboard' };
+    navigateTo(roleMap[role] || 'home');
+  } else {
+    errorEl.textContent = 'Cet email est déjà utilisé';
+    errorEl.classList.remove('hidden');
+  }
+}
+
+// =============================================
+// PAGE EXPLORER (CATALOGUE)
+// =============================================
+
+function renderExplorePage() {
+  const artworks = getFilteredArtworks();
+  const { search, category, price, sort } = AppState.filters;
+
+  const categoriesOptions = CATEGORIES.map(c =>
+    `<option value="${c.id}" ${category === c.id ? 'selected' : ''}>${c.name}</option>`
+  ).join('');
+
+  const cardsHTML = artworks.length > 0
+    ? artworks.map(a => renderArtworkCard(a)).join('')
+    : `<div style="grid-column:1/-1;text-align:center;padding:3rem;color:var(--text-muted)">
+        <i class="ti ti-mood-sad" style="font-size:2rem;display:block;margin-bottom:0.75rem"></i>
+        Aucune œuvre ne correspond à vos filtres
+       </div>`;
+
+  return `
+    <div class="page-wrapper">
+      <div class="page-header">
+        <h1>Explorer les œuvres</h1>
+        <p>${artworks.length} œuvre(s) disponible(s)</p>
+      </div>
+
+      <div class="filters-bar">
+        <div class="search-input-wrapper">
+          <i class="ti ti-search"></i>
+          <input type="text" class="search-input" id="filter-search"
+                 placeholder="Rechercher..." value="${search}"
+                 oninput="updateFilter('search', this.value)">
+        </div>
+
+        <div class="custom-select">
+          <select id="filter-category" onchange="updateFilter('category', this.value)">
+            <option value="all" ${category === 'all' ? 'selected' : ''}>Toutes les catégories</option>
+            ${categoriesOptions}
+          </select>
+        </div>
+
+        <div class="custom-select">
+          <select id="filter-price" onchange="updateFilter('price', this.value)">
+            <option value="all"  ${price === 'all'  ? 'selected' : ''}>Tous les prix</option>
+            <option value="low"  ${price === 'low'  ? 'selected' : ''}>Moins de 1000€</option>
+            <option value="mid"  ${price === 'mid'  ? 'selected' : ''}>1000€ - 3000€</option>
+            <option value="high" ${price === 'high' ? 'selected' : ''}>Plus de 3000€</option>
+          </select>
+        </div>
+
+        <div class="custom-select">
+          <select id="filter-sort" onchange="updateFilter('sort', this.value)">
+            <option value="recent"     ${sort === 'recent'     ? 'selected' : ''}>Plus récent</option>
+            <option value="popular"    ${sort === 'popular'    ? 'selected' : ''}>Popularité</option>
+            <option value="price_asc"  ${sort === 'price_asc'  ? 'selected' : ''}>Prix croissant</option>
+            <option value="price_desc" ${sort === 'price_desc' ? 'selected' : ''}>Prix décroissant</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="artwork-grid">
+        ${cardsHTML}
+      </div>
+    </div>
+  `;
+}
+
+function updateFilter(key, value) {
+  AppState.filters[key] = value;
+  renderCurrentPage();
+}
+
+// =============================================
+// FICHE PRODUIT DÉTAIL
+// =============================================
+
+function renderProductDetailPage() {
+  const { id } = AppState.currentParams;
+  const artwork = AppState.artworks.find(a => a.id === id);
+
+  if (!artwork) {
+    return `<div class="page-wrapper" style="padding:4rem;text-align:center">
+      <p>Œuvre introuvable.</p>
+      <button class="btn btn-primary" onclick="navigateTo('explore')">Retour au catalogue</button>
+    </div>`;
+  }
+
+  const inCart = AppState.cart.some(item => item.artworkId === artwork.id);
+  const liked  = isFavorite(artwork.id);
+  const isSold = artwork.status === 'sold';
+
+  // Déterminer d'où vient l'utilisateur pour le bouton retour
+  const backPage = AppState.currentUser?.role === 'buyer' ? 'buyer-dashboard' : 'explore';
+  const backLabel = AppState.currentUser?.role === 'buyer' ? 'Retour au tableau de bord' : 'Retour au catalogue';
+
+  return `
+    <div class="page-wrapper">
+      <div class="product-detail">
+        <div class="product-detail-back" onclick="navigateTo('${backPage}')">
+          <i class="ti ti-arrow-left"></i> ${backLabel}
+        </div>
+
+        <div class="product-detail-grid">
+          <!-- Image -->
+          <div>
+            <div class="product-detail-image">
+              <img src="${artwork.image}" alt="${artwork.title}"
+                   onerror="this.src='https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80'">
+            </div>
+          </div>
+
+          <!-- Infos -->
+          <div class="product-detail-info">
+            <span class="product-detail-category">${getCategoryName(artwork.category)}</span>
+            <h1 class="product-detail-title">${artwork.title}</h1>
+            <p class="product-detail-artist">Par <strong>${artwork.artist}</strong></p>
+
+            <div class="product-detail-price">${artwork.price.toLocaleString('fr-FR')}€</div>
+
+            <div class="product-detail-dates">
+              <div class="product-detail-date">
+                <i class="ti ti-calendar"></i>
+                <span>Date de création : <strong>${artwork.createdAt}</strong></span>
+              </div>
+              <div class="product-detail-date">
+                <i class="ti ti-calendar-event"></i>
+                <span>Date d'exposition : <strong>${artwork.exposedAt}</strong></span>
+              </div>
+            </div>
+
+            ${!isSold ? `
+            <div class="product-detail-actions">
+              <button class="btn btn-dark" style="flex:1" onclick="handleAddToCart(${artwork.id})"
+                      ${inCart ? 'disabled' : ''}>
+                <i class="ti ti-shopping-cart"></i>
+                ${inCart ? 'Dans le panier' : 'Ajouter au panier'}
+              </button>
+              <button class="btn ${liked ? 'btn-danger' : 'btn-outline'} btn-icon"
+                      onclick="handleLike(${artwork.id}, event)">
+                <i class="ti ${liked ? 'ti-heart-filled' : 'ti-heart'}"></i>
+              </button>
+            </div>
+            ` : `<div style="padding:0.75rem 1rem;background:#F3F4F6;border-radius:8px;text-align:center;color:#6B7280;font-size:0.875rem">Cette œuvre a été vendue</div>`}
+
+            <div class="product-detail-section">
+              <h3>À propos de cette œuvre</h3>
+              <p>${artwork.description}</p>
+            </div>
+
+            <div class="product-detail-section">
+              <h3>Idée originale de l'artiste</h3>
+              <p style="font-style:italic">"${artwork.originalIdea}"</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Commentaires -->
+        <div class="comments-section">
+          <h2>Commentaires</h2>
+          ${AppState.currentUser ? `
+          <div class="comment-form">
+            <textarea id="comment-text" placeholder="Partagez votre avis sur cette œuvre..."></textarea>
+            <button class="btn btn-dark" onclick="submitComment(${artwork.id})">
+              Publier le commentaire
+            </button>
+          </div>
+          ` : `<p style="font-size:0.875rem;color:var(--text-muted);margin-bottom:1rem">
+            <a onclick="navigateTo('login')" style="color:var(--primary);cursor:pointer">Connectez-vous</a> pour laisser un commentaire.
+          </p>`}
+          <div class="comment-empty">
+            <p>Aucun commentaire pour le moment. Soyez le premier à commenter !</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function submitComment(artworkId) {
+  const text = document.getElementById('comment-text')?.value.trim();
+  if (!text) return;
+  showToast('Commentaire publié !', 'success');
+  document.getElementById('comment-text').value = '';
+}
+
+// =============================================
+// DASHBOARD ACHETEUR
+// =============================================
+
+function renderBuyerDashboard() {
+  const user = AppState.currentUser;
+  const availableCount = AppState.artworks.filter(a => a.status === 'available').length;
+
+  const catCards = CATEGORIES.map(cat => {
+    const count = AppState.artworks.filter(a => a.category === cat.id && a.status === 'available').length;
+    return `
+      <div class="category-card" onclick="navigateTo('explore')">
+        <div class="category-card-icon">${cat.emoji}</div>
+        <div class="category-card-name">${cat.name}</div>
+        <div class="category-card-count">${count} œuvre(s)</div>
+      </div>
+    `;
+  }).join('');
+
+  return `
+    <div class="page-wrapper buyer-dashboard">
+      <div class="page-header">
+        <h1>Tableau de bord</h1>
+        <p>Bienvenue, ${user.name} — Explorez l'art africain</p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card" onclick="navigateTo('explore')">
+          <div class="stat-card-header">
+            <span class="stat-card-label">Œuvres disponibles</span>
+            <div class="stat-card-icon icon-purple"><i class="ti ti-palette"></i></div>
+          </div>
+          <div class="stat-card-value">${availableCount}</div>
+        </div>
+        <div class="stat-card" onclick="navigateTo('favorites')">
+          <div class="stat-card-header">
+            <span class="stat-card-label">Mes favoris</span>
+            <div class="stat-card-icon icon-red"><i class="ti ti-heart"></i></div>
+          </div>
+          <div class="stat-card-value">${AppState.favorites.length}</div>
+        </div>
+        <div class="stat-card" onclick="navigateTo('cart')">
+          <div class="stat-card-header">
+            <span class="stat-card-label">Mon panier</span>
+            <div class="stat-card-icon icon-amber"><i class="ti ti-shopping-cart"></i></div>
+          </div>
+          <div class="stat-card-value">${AppState.cart.length}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-header">
+            <span class="stat-card-label">Commandes</span>
+            <div class="stat-card-icon icon-green"><i class="ti ti-package"></i></div>
+          </div>
+          <div class="stat-card-value">${AppState.orders.filter(o => o.userId === user.id).length}</div>
+        </div>
+      </div>
+
+      <div class="categories-section">
+        <h2>Catégories d'art</h2>
+        <div class="categories-grid">
+          ${catCards}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// =============================================
+// PAGE FAVORIS
+// =============================================
+
+function renderFavoritesPage() {
+  const favoriteArtworks = AppState.artworks.filter(a => AppState.favorites.includes(a.id));
+
+  if (favoriteArtworks.length === 0) {
+    return `
+      <div class="page-wrapper">
+        <div class="page-header">
+          <h1>Mes Favoris</h1>
+          <p>0 œuvre(s) favorite(s)</p>
+        </div>
+        <div style="padding:0 2rem">
+          <div class="empty-state">
+            <i class="ti ti-heart" style="font-size:3rem;color:var(--border)"></i>
+            <p>Vous n'avez pas encore de favoris</p>
+            <button class="btn btn-dark" onclick="navigateTo('explore')">Découvrir des œuvres</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  return `
+    <div class="page-wrapper">
+      <div class="page-header">
+        <h1>Mes Favoris</h1>
+        <p>${favoriteArtworks.length} œuvre(s) favorite(s)</p>
+      </div>
+      <div class="artwork-grid">
+        ${favoriteArtworks.map(a => renderArtworkCard(a)).join('')}
+      </div>
+    </div>
+  `;
+}
+
+// =============================================
+// PAGE PANIER
+// =============================================
+
+function renderCartPage() {
+  const cartItems = AppState.cart.map(item => {
+    return {
+      ...item,
+      artwork: AppState.artworks.find(a => a.id === item.artworkId),
+    };
+  }).filter(item => item.artwork);
+
+  const total = getCartTotal();
+
+  if (cartItems.length === 0) {
+    return `
+      <div class="page-wrapper">
+        <div class="page-header">
+          <h1>Mon Panier</h1>
+        </div>
+        <div style="padding:0 2rem">
+          <div class="empty-state">
+            <i class="ti ti-shopping-cart" style="font-size:3rem;color:var(--border)"></i>
+            <p>Votre panier est vide</p>
+            <button class="btn btn-dark" onclick="navigateTo('explore')">Découvrir des œuvres</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  return `
+    <div class="page-wrapper">
+      <div class="page-header">
+        <h1>Mon Panier</h1>
+      </div>
+      <div class="cart-page">
+        ${cartItems.map(item => `
+          <div class="cart-item">
+            <img class="cart-item-image" 
+                 src="${item.artwork.image}" 
+                 alt="${item.artwork.title}"
+                 onerror="this.src='https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=200&q=60'">
+            <div class="cart-item-info">
+              <h3>${item.artwork.title}</h3>
+              <p class="artist">Par ${item.artwork.artist}</p>
+              <p class="category">${getCategoryName(item.artwork.category)}</p>
+              <p class="desc">${item.artwork.description}</p>
+              <p class="cart-item-qty">Quantité : 1</p>
+            </div>
+            <div class="cart-item-right">
+              <button class="btn-remove-cart" onclick="handleRemoveFromCart(${item.artworkId})">
+                <i class="ti ti-trash"></i>
+              </button>
+              <span class="cart-item-price">${item.artwork.price.toLocaleString('fr-FR')}€</span>
+            </div>
+          </div>
+        `).join('')}
+
+        <div class="cart-summary">
+          <h3>Récapitulatif</h3>
+          <div class="cart-summary-row">
+            <span>Nombre d'articles</span>
+            <span>${cartItems.length}</span>
+          </div>
+          <div class="cart-summary-row">
+            <span>Sous-total</span>
+            <span>${total.toLocaleString('fr-FR')}€</span>
+          </div>
+          <div class="cart-summary-total">
+            <span>Total</span>
+            <span class="total-price">${total.toLocaleString('fr-FR')}€</span>
+          </div>
+          <button class="btn btn-dark btn-block btn-lg" style="margin-top:1rem"
+                  onclick="navigateTo('checkout')">
+            Valider la commande
+          </button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function handleRemoveFromCart(artworkId) {
+  removeFromCart(artworkId);
+  renderCurrentPage();
+}
+
+// =============================================
+// PAGE PAIEMENT
+// =============================================
+
+function renderCheckoutPage() {
+  const total = getCartTotal();
+
+  return `
+    <div class="page-wrapper">
+      <div class="page-header">
+        <h1>Paiement</h1>
+      </div>
+      <div class="checkout-page">
+
+        <div class="checkout-section">
+          <h3>Adresse de facturation</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Prénom</label>
+              <input type="text" class="form-input" value="${AppState.currentUser.name.split(' ')[0]}">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Nom</label>
+              <input type="text" class="form-input" value="${AppState.currentUser.name.split(' ')[1] || ''}">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Adresse</label>
+            <input type="text" class="form-input" placeholder="Votre adresse complète">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Ville</label>
+              <input type="text" class="form-input" placeholder="Abidjan">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Code postal</label>
+              <input type="text" class="form-input" placeholder="00225">
+            </div>
+          </div>
+        </div>
+
+        <div class="checkout-section">
+          <h3>Mode de paiement</h3>
+          <div class="payment-methods">
+            <label class="payment-method-option selected" id="pay-card">
+              <input type="radio" name="payment" value="card" checked>
+              <span class="method-icon">💳</span>
+              <span class="method-name">Carte bancaire</span>
+            </label>
+            <label class="payment-method-option" id="pay-wave">
+              <input type="radio" name="payment" value="wave">
+              <span class="method-icon">🌊</span>
+              <span class="method-name">Wave</span>
+            </label>
+            <label class="payment-method-option" id="pay-orange">
+              <input type="radio" name="payment" value="orange">
+              <span class="method-icon">🟠</span>
+              <span class="method-name">Orange Money</span>
+            </label>
+            <label class="payment-method-option" id="pay-mtn">
+              <input type="radio" name="payment" value="mtn">
+              <span class="method-icon">🟡</span>
+              <span class="method-name">MTN Mobile Money</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="checkout-section">
+          <h3>Récapitulatif</h3>
+          <div class="cart-summary-row">
+            <span>Sous-total</span>
+            <span>${total.toLocaleString('fr-FR')}€</span>
+          </div>
+          <div class="cart-summary-row">
+            <span>TVA (20%)</span>
+            <span>${(total * 0.2).toFixed(2)}€</span>
+          </div>
+          <div class="cart-summary-total">
+            <span>Total TTC</span>
+            <span class="total-price">${(total * 1.2).toFixed(2)}€</span>
+          </div>
+          <button class="btn btn-dark btn-block btn-lg" style="margin-top:1rem"
+                  onclick="handlePlaceOrder()">
+            <i class="ti ti-lock"></i> Confirmer et payer
+          </button>
+        </div>
+
+      </div>
+    </div>
+  `;
+}
+
+function handlePlaceOrder() {
+  const order = placeOrder();
+  if (!order) return;
+  AppState.currentParams = { order };
+  navigateTo('order-success');
+}
+
+// =============================================
+// PAGE CONFIRMATION COMMANDE
+// =============================================
+
+function renderOrderSuccessPage() {
+  const order = AppState.currentParams.order;
+  const user  = AppState.currentUser;
+
+  if (!order) { navigateTo('buyer-dashboard'); return ''; }
+
+  return `
+    <div class="page-wrapper">
+      <div class="order-success">
+        <div class="order-success-icon">✓</div>
+        <div style="background:#D1FAE5;color:#065F46;padding:0.6rem 1.25rem;border-radius:8px;
+                    display:inline-flex;align-items:center;gap:8px;font-size:0.875rem;font-weight:500;
+                    margin-bottom:1.25rem">
+          <i class="ti ti-circle-check"></i> Commande validée avec succès !
+        </div>
+        <h1>Commande confirmée !</h1>
+        <p>Merci pour votre achat</p>
+
+        <div class="invoice-card">
+          <div class="invoice-header">
+            <div>
+              <h3>Facture</h3>
+              <p>N° ${order.id}</p>
+              <p>Date : ${order.date}</p>
+            </div>
+            <button class="btn btn-outline btn-sm" onclick="showToast('Téléchargement en cours...', 'info')">
+              <i class="ti ti-download"></i> Télécharger
+            </button>
+          </div>
+
+          <div class="invoice-section">
+            <h4>Informations client</h4>
+            <p>${user.name}<br>${user.email}</p>
+          </div>
+
+          <div class="invoice-section">
+            <h4>Articles commandés</h4>
+            ${order.items.map(item => {
+              const artwork = AppState.artworks.find(a => a.id === item.artworkId);
+              return artwork ? `<p style="font-size:0.875rem;color:var(--text-muted)">${artwork.title}</p>` : '';
+            }).join('')}
+          </div>
+
+          <div class="invoice-totals">
+            <div class="invoice-total-row">
+              <span>Sous-total</span>
+              <span>${order.total.toLocaleString('fr-FR')}€</span>
+            </div>
+            <div class="invoice-total-row">
+              <span>TVA (20%)</span>
+              <span>${(order.total * 0.2).toFixed(2)}€</span>
+            </div>
+            <div class="invoice-total-final">
+              <span>Total TTC</span>
+              <span class="price">${(order.total * 1.2).toFixed(2)}€</span>
+            </div>
+          </div>
+        </div>
+
+        <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:1.25rem">
+          Vous recevrez un email de confirmation à ${user.email}
+        </p>
+
+        <button class="btn btn-dark btn-lg" onclick="navigateTo('buyer-dashboard')">
+          <i class="ti ti-home"></i> Retour au tableau de bord
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+// =============================================
+// DASHBOARD ARTISTE
+// =============================================
+
+function renderArtistDashboard() {
+  const user = AppState.currentUser;
+  const myArtworks = getArtistArtworks(user.id);
+  const totalLikes = myArtworks.reduce((sum, a) => sum + a.likes, 0);
+  const totalValue = myArtworks.reduce((sum, a) => sum + a.price, 0);
+
+  const catCards = CATEGORIES.map(cat => {
+    const count = myArtworks.filter(a => a.category === cat.id).length;
+    return `
+      <div class="artist-cat-card" onclick="navigateTo('artist-category', {category: '${cat.id}'})">
+        <img src="${cat.img}" alt="${cat.name}"
+             onerror="this.src='https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=60'">
+        <div class="artist-cat-overlay">
+          <h3>${cat.name}</h3>
+          <p>${count} œuvre(s)</p>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  return `
+    <div class="page-wrapper artist-dashboard">
+      <div class="page-header">
+        <h1>Tableau de bord Vendeur</h1>
+        <p>Bienvenue ${user.name} — Gérez vos œuvres d'art</p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card" onclick="navigateTo('explore')">
+          <div class="stat-card-header">
+            <span class="stat-card-label">Mes œuvres</span>
+            <div class="stat-card-icon icon-purple"><i class="ti ti-palette"></i></div>
+          </div>
+          <div class="stat-card-value">${myArtworks.length}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-header">
+            <span class="stat-card-label">Total des likes</span>
+            <div class="stat-card-icon icon-red"><i class="ti ti-heart"></i></div>
+          </div>
+          <div class="stat-card-value">${totalLikes}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-header">
+            <span class="stat-card-label">Valeur totale</span>
+            <div class="stat-card-icon icon-amber"><i class="ti ti-coin"></i></div>
+          </div>
+          <div class="stat-card-value">${totalValue.toLocaleString('fr-FR')}€</div>
+        </div>
+      </div>
+
+      <div style="padding:0 2rem 1rem">
+        <h2 style="font-family:var(--font-display);font-size:1.3rem;font-weight:600;margin-bottom:0.3rem">Catégories d'art</h2>
+        <p style="color:var(--text-muted);font-size:0.875rem;margin-bottom:1rem">Sélectionnez une catégorie pour gérer vos œuvres</p>
+      </div>
+
+      <div class="cat-grid" style="padding:0 2rem 2rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem">
+        ${catCards}
+      </div>
+    </div>
+  `;
+}
+
+// =============================================
+// PAGE CATÉGORIE ARTISTE
+// =============================================
+
+function renderArtistCategoryPage() {
+  const { category } = AppState.currentParams;
+  const user = AppState.currentUser;
+  const cat = CATEGORIES.find(c => c.id === category);
+  const artworks = getArtistArtworks(user.id, category);
+
+  const artworksHTML = artworks.length > 0
+    ? `<div class="artwork-grid">
+        ${artworks.map(artwork => `
+          <div class="artist-artwork-card">
+            <div class="artist-artwork-card-image">
+              <img src="${artwork.image}" alt="${artwork.title}"
+                   onerror="this.src='https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=60'">
+              <button class="btn-delete-artwork" onclick="handleDeleteArtwork(${artwork.id})">
+                <i class="ti ti-trash"></i>
+              </button>
+            </div>
+            <div class="artist-artwork-card-body">
+              <h3>${artwork.title}</h3>
+              <p>${artwork.description}</p>
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.4rem">
+                <span class="artwork-price">${artwork.price.toLocaleString('fr-FR')}€</span>
+                <span class="artwork-likes"><i class="ti ti-heart"></i> ${artwork.likes}</span>
+              </div>
+              <p class="artwork-meta">Créée le : ${artwork.createdAt}</p>
+              <p class="artwork-meta">Exposition : ${artwork.exposedAt}</p>
+              <button class="btn btn-outline btn-sm btn-block" style="margin-top:0.75rem"
+                      onclick="navigateTo('product-detail', {id: ${artwork.id}})">
+                Voir les détails
+              </button>
+            </div>
+          </div>
+        `).join('')}
+       </div>`
+    : `<div class="empty-state" style="margin:0">
+        <p>Vous n'avez pas encore d'œuvres dans cette catégorie</p>
+        <button class="btn btn-dark" onclick="openAddArtworkModal('${category}')">
+          <i class="ti ti-plus"></i> Ajouter votre première œuvre
+        </button>
+       </div>`;
+
+  return `
+    <div class="page-wrapper">
+      <div style="padding:1.5rem 2rem">
+        <div class="product-detail-back" onclick="navigateTo('artist-dashboard')">
+          <i class="ti ti-arrow-left"></i> Retour au tableau de bord
+        </div>
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:1.5rem">
+          <div>
+            <h1 style="font-family:var(--font-display);font-size:2rem;font-weight:600">${cat ? cat.name : category}</h1>
+            <p style="color:var(--text-muted);font-size:0.875rem;margin-top:0.2rem">Gérez vos œuvres dans cette catégorie</p>
+          </div>
+          <button class="btn btn-dark" onclick="openAddArtworkModal('${category}')">
+            <i class="ti ti-plus"></i> Ajouter une œuvre
+          </button>
+        </div>
+        ${artworksHTML}
+      </div>
+    </div>
+
+    <!-- Modal Ajout Œuvre -->
+    <div class="modal-overlay hidden" id="add-artwork-modal">
+      <div class="modal">
+        <button class="modal-close" onclick="closeAddArtworkModal()">
+          <i class="ti ti-x"></i>
+        </button>
+        <h2 class="modal-title">Ajouter une nouvelle œuvre</h2>
+        <p class="modal-subtitle">Remplissez les informations de votre œuvre</p>
+
+        <div class="form-group">
+          <label class="form-label">Titre de l'œuvre *</label>
+          <input type="text" class="form-input" id="aw-title" placeholder="">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Description / Histoire *</label>
+          <textarea class="form-input form-textarea" id="aw-desc" placeholder=""></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Idée originale *</label>
+          <textarea class="form-input form-textarea" id="aw-idea" placeholder="L'inspiration derrière cette œuvre..."></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Prix (€) *</label>
+            <input type="number" class="form-input" id="aw-price" placeholder="1500">
+          </div>
+          <div class="form-group">
+            <label class="form-label">URL de l'image</label>
+            <input type="url" class="form-input" id="aw-image" placeholder="https://...">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Date de création *</label>
+            <input type="date" class="form-input" id="aw-created">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Date d'exposition *</label>
+            <input type="date" class="form-input" id="aw-exposed">
+          </div>
+        </div>
+
+        <button class="btn btn-dark btn-block btn-lg" onclick="handleAddArtwork('${category}')">
+          Ajouter l'œuvre
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+function openAddArtworkModal(category) {
+  const modal = document.getElementById('add-artwork-modal');
+  if (modal) modal.classList.remove('hidden');
+  // Stocker la catégorie dans l'état
+  AppState._pendingCategory = category;
+}
+
+function closeAddArtworkModal() {
+  const modal = document.getElementById('add-artwork-modal');
+  if (modal) modal.classList.add('hidden');
+}
+
+function handleAddArtwork(category) {
+  const title   = document.getElementById('aw-title')?.value.trim();
+  const desc    = document.getElementById('aw-desc')?.value.trim();
+  const idea    = document.getElementById('aw-idea')?.value.trim();
+  const price   = parseFloat(document.getElementById('aw-price')?.value);
+  const image   = document.getElementById('aw-image')?.value.trim();
+  const created = document.getElementById('aw-created')?.value;
+  const exposed = document.getElementById('aw-exposed')?.value;
+
+  if (!title || !desc || !price || !created || !exposed) {
+    showToast('Veuillez remplir tous les champs obligatoires', 'error');
+    return;
+  }
+
+  addArtwork({
+    title,
+    description: desc,
+    originalIdea: idea || 'Une œuvre née de la passion pour l\'art africain.',
+    price,
+    image: image || 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80',
+    category,
+    createdAt: new Date(created).toLocaleDateString('fr-FR'),
+    exposedAt: new Date(exposed).toLocaleDateString('fr-FR'),
+    type: 'physical',
+  });
+
+  closeAddArtworkModal();
+  showToast('Œuvre publiée avec succès !', 'success');
+  renderCurrentPage();
+}
+
+function handleDeleteArtwork(artworkId) {
+  if (!confirm('Supprimer définitivement cette œuvre ?')) return;
+  deleteArtwork(artworkId);
+  showToast('Œuvre supprimée', 'info');
+  renderCurrentPage();
+}
+
+// =============================================
+// DASHBOARD ADMIN
+// =============================================
+
+function renderAdminDashboard() {
+  const totalArtworks  = AppState.artworks.length;
+  const totalSellers   = AppState.users.filter(u => u.role === 'artist').length;
+  const totalBuyers    = AppState.users.filter(u => u.role === 'buyer').length;
+  const totalRevenue   = AppState.orders.reduce((sum, o) => sum + o.total, 0);
+
+  // Stats ventes par catégorie (simulées)
+  const catStats = [
+    { name: 'Peinture',         sales: 15 },
+    { name: 'Sculpture',        sales: 8  },
+    { name: 'Art Plastique',    sales: 6  },
+    { name: 'Art Contemporain', sales: 5  },
+    { name: 'Poésie',           sales: 8  },
+  ];
+
+  return `
+    <div class="page-wrapper">
+      <div class="page-header">
+        <h1>Tableau de bord Administrateur</h1>
+        <p>Gérez votre plateforme ArtMarket</p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card" onclick="showToast('Gestion des vendeurs — bientôt disponible', 'info')">
+          <div class="stat-card-header">
+            <span class="stat-card-label">Vendeurs</span>
+            <div class="stat-card-icon icon-purple"><i class="ti ti-users"></i></div>
+          </div>
+          <div class="stat-card-value">${totalSellers}</div>
+        </div>
+        <div class="stat-card" onclick="showToast('Gestion des acheteurs — bientôt disponible', 'info')">
+          <div class="stat-card-header">
+            <span class="stat-card-label">Acheteurs</span>
+            <div class="stat-card-icon icon-blue"><i class="ti ti-users"></i></div>
+          </div>
+          <div class="stat-card-value">${totalBuyers}</div>
+        </div>
+        <div class="stat-card" onclick="navigateTo('explore')">
+          <div class="stat-card-header">
+            <span class="stat-card-label">Œuvres</span>
+            <div class="stat-card-icon icon-green"><i class="ti ti-package"></i></div>
+          </div>
+          <div class="stat-card-value">${totalArtworks}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-header">
+            <span class="stat-card-label">Revenus Total</span>
+            <div class="stat-card-icon icon-amber"><i class="ti ti-trending-up"></i></div>
+          </div>
+          <div class="stat-card-value">${totalRevenue > 0 ? totalRevenue.toLocaleString('fr-FR') + '€' : '58 500€'}</div>
+        </div>
+      </div>
+
+      <!-- Actions rapides -->
+      <div style="padding:0 2rem">
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:1.5rem">
+          <div class="admin-action-card" onclick="showToast('Ajouter un vendeur — bientôt disponible', 'info')">
+            <i class="ti ti-user-plus"></i>
+            <h3>Ajouter un vendeur</h3>
+            <p>Créer un nouveau compte vendeur</p>
+          </div>
+          <div class="admin-action-card" onclick="showToast('Interface vendeur — bientôt disponible', 'info')">
+            <i class="ti ti-eye"></i>
+            <h3>Interface vendeur</h3>
+            <p>Voir l'interface vendeur</p>
+          </div>
+          <div class="admin-action-card" onclick="showToast('Interface acheteur — bientôt disponible', 'info')">
+            <i class="ti ti-eye-heart"></i>
+            <h3>Interface acheteur</h3>
+            <p>Voir l'interface acheteur</p>
+          </div>
+        </div>
+
+        <!-- Statistiques de vente -->
+        <div class="admin-stats-section">
+          <h2>Statistiques de vente</h2>
+          <p class="subtitle">Performance de la plateforme</p>
+
+          <div class="admin-stat-row">
+            <span>Total des ventes</span>
+            <span class="value">42</span>
+          </div>
+          <div class="admin-stat-row">
+            <span>Œuvres vendues</span>
+            <span class="value">38</span>
+          </div>
+          <div class="admin-stat-row">
+            <span>Catégorie la plus populaire</span>
+            <span class="value" style="color:var(--text)">Peinture</span>
+          </div>
+
+          <h3 style="font-weight:600;font-size:0.95rem;margin-top:1.25rem;margin-bottom:0.75rem">
+            Ventes par catégorie
+          </h3>
+          <div class="category-stats">
+            ${catStats.map(stat => `
+              <div class="category-stat-row">
+                <span class="category-stat-name">${stat.name}</span>
+                <span class="category-stat-value">${stat.sales} ventes</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- Liste utilisateurs simplifiée -->
+        <div class="admin-stats-section">
+          <h2>Utilisateurs récents</h2>
+          <p class="subtitle">Gestion des comptes</p>
+          ${AppState.users.map(u => `
+            <div class="admin-stat-row">
+              <div style="display:flex;align-items:center;gap:10px">
+                <div style="width:32px;height:32px;background:var(--primary-light);border-radius:50%;
+                            display:flex;align-items:center;justify-content:center;
+                            font-size:0.8rem;font-weight:600;color:var(--primary)">
+                  ${u.name.charAt(0)}
+                </div>
+                <div>
+                  <div style="font-size:0.875rem;font-weight:500">${u.name}</div>
+                  <div style="font-size:0.75rem;color:var(--text-muted)">${u.email}</div>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px">
+                <span style="padding:0.2rem 0.6rem;border-radius:99px;font-size:0.7rem;font-weight:600;
+                             background:${u.role === 'admin' ? '#FEE2E2' : u.role === 'artist' ? 'var(--primary-light)' : '#D1FAE5'};
+                             color:${u.role === 'admin' ? '#991B1B' : u.role === 'artist' ? 'var(--primary)' : '#065F46'}">
+                  ${u.role}
+                </span>
+                <button class="btn btn-outline btn-sm" onclick="showToast('Action admin — bientôt disponible', 'info')">
+                  <i class="ti ti-dots"></i>
+                </button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// =============================================
+// ÉVÉNEMENTS PAGE
+// =============================================
+
+function attachPageEvents() {
+  // Gérer la sélection des rôles sur la page d'inscription
+  const roleOptions = document.querySelectorAll('.role-option');
+  roleOptions.forEach(option => {
+    option.addEventListener('click', () => {
+      roleOptions.forEach(o => o.classList.remove('selected'));
+      option.classList.add('selected');
+    });
+  });
+
+  // Méthodes de paiement
+  const paymentOptions = document.querySelectorAll('.payment-method-option');
+  paymentOptions.forEach(option => {
+    option.addEventListener('click', () => {
+      paymentOptions.forEach(o => o.classList.remove('selected'));
+      option.classList.add('selected');
+    });
+  });
+
+  // Touche Entrée sur les champs de connexion
+  const loginEmail = document.getElementById('login-email');
+  const loginPass  = document.getElementById('login-password');
+  if (loginEmail) loginEmail.addEventListener('keyup', e => { if (e.key === 'Enter') handleLogin(); });
+  if (loginPass)  loginPass.addEventListener('keyup',  e => { if (e.key === 'Enter') handleLogin(); });
+
+  // Fermer modal en cliquant à l'extérieur
+  const modalOverlay = document.getElementById('add-artwork-modal');
+  if (modalOverlay) {
+    modalOverlay.addEventListener('click', e => {
+      if (e.target === modalOverlay) closeAddArtworkModal();
+    });
+  }
+}
+
+// =============================================
+// INITIALISATION
+// =============================================
+
+document.addEventListener('DOMContentLoaded', () => {
+  // Afficher la page d'accueil par défaut
+  renderApp();
+
+  // Écouter le bouton précédent du navigateur (basique)
+  window.addEventListener('popstate', () => renderApp());
+});
+</script></body></html>
